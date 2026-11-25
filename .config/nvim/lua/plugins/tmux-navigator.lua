@@ -2,7 +2,7 @@
 -- pane at the edge. Rex passes these keys to nvim (see .config/rex/init.lua).
 local function navigate(wincmd, tmux_cmd, rex_dir)
   return function()
-    if not vim.env.REX_SESSION then
+    if not vim.env.REX_BLOCK then
       return vim.cmd(tmux_cmd)
     end
     local win = vim.api.nvim_get_current_win()
