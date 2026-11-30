@@ -4,6 +4,8 @@ return {
     config = function()
       require("gitsigns").setup({
         current_line_blame = true,
+        -- Don't refresh every buffer on each .git change (jj/atlas/agents cause fork storms)
+        watch_gitdir = { enable = false },
       })
     end,
   },
@@ -28,8 +30,13 @@ return {
     "esmuellert/codediff.nvim",
     cmd = "CodeDiff",
     opts = {
+      diff = {
+        cycle_hunks_across_files = true,
+      },
       explorer = {
         view_mode = "tree",
+        auto_open_on_cursor = true,
+        line_stats = { enabled = true },
       },
     },
   },

@@ -5,7 +5,7 @@ time_format = "{:%H:%M}"
 date_format = "%A, %x"
 clipboard_enabled = true
 telemetry_enabled = false
-avatar_path = "dotfiles/.face"
+avatar_path = "~/.face"
 polkit_agent = true
 
 [theme]
@@ -21,10 +21,10 @@ transition = ["fade", "wipe", "disc", "stripes", "zoom", "honeycomb"]
 transition_duration = 1500
 edge_smoothness = 0.3
 
-directory = "dotfiles/.config/wallpapers"
+directory = "~/.config/wallpapers"
 
 [wallpaper.default]
-path = "dotfiles/.config/wallpapers/akira-wallpaper.png"
+path = "~/.config/wallpapers/akira-wallpaper.png"
 
 [wallpaper.automation]
 enabled = true

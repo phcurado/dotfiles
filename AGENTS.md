@@ -36,7 +36,8 @@ make secrets.backup
 - `dots.profiles.personal` declares no VPN service.
 - `dots.profiles.work` loads the private work config.
 - `dots.profiles.business` starts Tailscale.
-- `dots.tools` declares shared command resources, including local tools and the SOPS AGE key restore.
+- `dots.tools` declares shared command resources for local CLI tools.
+- `dots.arch` and `dots.macos` restore the SOPS AGE key via `scripts/sops-age-key`.
 - Local machine state is stored in `.dots/state.json` and is not committed.
 
 ## Editing guidelines

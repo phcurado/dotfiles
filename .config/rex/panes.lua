@@ -7,7 +7,7 @@ local KINDS = {
 	pi = {
 		direction = "horizontal",
 		size = 0.35,
-		command = { MISE, "exec", "node@25", "--", "pi" },
+		command = { MISE, "exec", "--", "pi" },
 	},
 	term = {
 		direction = "vertical",

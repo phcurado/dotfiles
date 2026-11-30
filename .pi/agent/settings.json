@@ -1,13 +1,39 @@
 {
-  "lastChangelogVersion": "1.7.0",
-  "defaultProvider": "openai",
-  "defaultModel": "gpt-6.2-astra",
-  "defaultTools": ["+codemode", "+grep", "+find", "+ls"],
+  "$schema": "https://pi.dev/schemas/settings.schema.json",
+  "lastChangelogVersion": "1.9.1",
+  "defaultProvider": "google-ai-ultra",
+  "defaultModel": "gemini-4-neon",
+  "defaultThinkingLevel": "high",
+  "defaultTools": [
+    "+codemode",
+    "+grep",
+    "+find",
+    "+ls"
+  ],
   "outputPad": 0,
   "markdown": {
     "codeBlockIndent": ""
   },
-  "packages": ["npm:pi-image-tools"],
+  "terminal": {
+    "showTerminalProgress": true
+  },
+  "notices": {
+    "cacheMisses": true,
+    "compactionCosts": true
+  },
+  "selfUpdateCommand": [
+    "mise",
+    "exec",
+    "--",
+    "npm",
+    "install",
+    "-g",
+    "--ignore-scripts",
+    "{installSpec}"
+  ],
+  "packages": [
+    "npm:pi-image-tools"
+  ],
   "deviceId": "fa363c22-5c74-4ef7-892e-b07289b80626",
   "tuiMode": "regular",
   "extensionChangelogVersions": {

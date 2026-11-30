@@ -8,6 +8,7 @@ export default function (pi: ExtensionAPI) {
 
   let working = false;
   let approvals = 0;
+  let uiPrompt = false;
   let unsubscribe: (() => void) | undefined;
 
   function setState(value?: string) {
@@ -18,16 +19,30 @@ export default function (pi: ExtensionAPI) {
   }
 
   function publish() {
-    setState(approvals > 0 ? "approval" : working ? "working" : "idle");
+    setState(approvals > 0 || uiPrompt ? "approval" : working ? "working" : "idle");
   }
 
   pi.on("session_start", (_event, ctx) => {
     working = !ctx.isIdle();
     approvals = 0;
+    uiPrompt = false;
+    unsubscribe?.();
     unsubscribe = pi.events.on("pi:approval", (data) => {
       approvals = Math.max(0, approvals + ((data as { active: boolean }).active ? 1 : -1));
       publish();
     });
+    publish();
+  });
+
+  pi.on("ui_prompt_start", (event) => {
+    if (event.kind === "custom") return;
+    uiPrompt = true;
+    publish();
+  });
+
+  pi.on("ui_prompt_end", (event) => {
+    if (event.kind === "custom") return;
+    uiPrompt = false;
     publish();
   });
 

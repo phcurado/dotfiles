@@ -31,9 +31,8 @@ local cpu = sbar.add("item", "cpu.percent", {
 })
 
 cpu:subscribe({ "routine", "forced" }, function()
-  sbar.exec("top -l1 -n0", function(out)
-    local user, system = out:match("CPU usage: ([%d.]+)%% user, ([%d.]+)%% sys")
-    local pct = user and math.floor(tonumber(user) + tonumber(system)) or 0
+  sbar.exec("ps -A -o %cpu | awk -v n=$(sysctl -n hw.ncpu) '{s+=$1} END {printf \"%d\", s/n}'", function(out)
+    local pct = math.min(100, math.max(0, tonumber(out) or 0))
     cpu:set({ label = pct .. "%" })
     cpu_graph:push({ pct / 100.0 })
   end)

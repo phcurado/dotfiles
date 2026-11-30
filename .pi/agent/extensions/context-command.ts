@@ -298,10 +298,13 @@ function dashboard(report: Report, theme: any, width: number): string[] {
   const heading = (s: string) => add(theme.fg("accent", theme.bold(s)));
   const amount = (n: number, base = report.estimated) =>
     `${theme.fg("accent", fmt(n))} ${muted(pct(n, base))}`;
-  const row = (label: string, n: number, detail = "") =>
+  const row = (label: string, n: number, detail = "") => {
+    const amt = amount(n);
+    const pad = " ".repeat(Math.max(1, 14 - visibleWidth(amt)));
     add(
-      `  ${theme.fg("text", label.padEnd(22).slice(0, 22))} ${amount(n).padEnd(20)}${detail ? muted(`  ${detail}`) : ""}`,
+      `  ${theme.fg("text", label.padEnd(22).slice(0, 22))} ${amt}${detail ? `${pad}${muted(detail)}` : ""}`,
     );
+  };
 
   add(
     `${theme.fg("accent", theme.bold("Context"))} ${muted("·")} ${theme.fg("text", report.model)}`,

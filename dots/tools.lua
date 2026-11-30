@@ -10,10 +10,7 @@ local mise_tools = dots.command("mise tools", {
 })
 
 dots.command("pi", {
-	check = [[
-		latest=$(mise exec -- npm view @earendil-works/pi-coding-agent@latest version) &&
-		test "$(mise exec -- pi --version)" = "$latest"
-	]],
+	check = "mise exec -- pi --version >/dev/null 2>&1",
 	apply = "mise exec -- npm install -g --ignore-scripts @earendil-works/pi-coding-agent@latest",
 	needs = { mise_tools },
 })

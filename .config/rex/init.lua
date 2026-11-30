@@ -16,6 +16,8 @@ rex.bind("ctrl+a>c", "client.tab.new")
 rex.bind("ctrl+a>n", "client.tab.next")
 rex.bind("ctrl+a>p", "client.tab.previous")
 rex.bind("ctrl+a>s", "session.switch")
+rex.bind("ctrl+a>[", "pane.copy_mode.enter")
+rex.bind("copy/ctrl+c", "pane.copy_mode.exit")
 rex.bind("ctrl+a>ctrl+a", "pane.send_key", { key = "ctrl+a" })
 rex.bind("ctrl+g", "pane.zoom")
 
@@ -28,6 +30,7 @@ local function in_nvim(block_id)
 end
 
 for key, direction in pairs({ h = "left", j = "down", k = "up", l = "right" }) do
+	rex.bind("copy/ctrl+" .. key, "pane.focus", { direction = direction })
 	rex.bind("ctrl+" .. key, function(ctx)
 		if in_nvim(ctx.block_id) then
 			return false

@@ -37,6 +37,7 @@ local services = {
 }
 
 dots.symlink("~/.config/omniwm/settings.toml", ".config/omniwm/settings.toml")
+dots.symlink("~/Library/LaunchAgents/local.omniwm.plist", ".config/omniwm/local.omniwm.plist")
 dots.symlink("~/Library/LaunchAgents/local.omniwm-sketchybar.plist", ".config/omniwm/local.omniwm-sketchybar.plist")
 dots.symlink("~/.config/borders", ".config/borders")
 dots.symlink("~/.config/sketchybar", ".config/sketchybar")
@@ -70,12 +71,6 @@ dots.command("sbarlua", {
 })
 
 dots.brew.service.start(services)
-
-dots.command("omniwm login", {
-	check = [[osascript -e 'tell application "System Events" to get name of every login item' | grep -qw OmniWM]],
-	apply = [[osascript -e 'tell application "System Events" to make login item at end with properties {path:"/Applications/OmniWM.app", hidden:false}']],
-	needs = { "package:brew-cask:omniwm" },
-})
 
 -- Rex only puts its CLI on PATH inside Rex panes (REX_BIN_DIR); link it for Pi and other shells.
 dots.command("rex cli", {

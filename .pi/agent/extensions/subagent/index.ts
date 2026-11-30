@@ -187,9 +187,8 @@ function getFinalOutput(messages: Message[]): string {
 	for (let i = messages.length - 1; i >= 0; i--) {
 		const msg = messages[i];
 		if (msg.role === "assistant") {
-			for (const part of msg.content) {
-				if (part.type === "text") return part.text;
-			}
+			const texts = msg.content.filter((part) => part.type === "text").map((part) => part.text);
+			if (texts.length > 0) return texts.join("\n\n");
 		}
 	}
 	return "";
@@ -387,6 +386,7 @@ async function runSingleAgent(
 	}
 
 	const args: string[] = ["--mode", "json", "-p", "--no-session"];
+	if (!agent.mcp) args.push("--no-mcp");
 	const inheritsDispatchConfig = !agent.model;
 	const model = agent.model ?? dispatchDefaults.model;
 	if (model) args.push("--model", model);
@@ -582,6 +582,16 @@ export default function (pi: ExtensionAPI) {
 		if (details?.isError) return { isError: true };
 	});
 
+	const userAgents = discoverAgents(process.cwd(), "user").agents;
+	const agentListGuideline =
+		userAgents.length > 0
+			? [
+					"Available user subagents: " +
+						userAgents.map((a) => `${a.name} (${a.description})`).join("; ") +
+						".",
+				]
+			: undefined;
+
 	pi.registerTool({
 		name: "subagent",
 		exposure: "model-only",
@@ -592,6 +602,7 @@ export default function (pi: ExtensionAPI) {
 			`Default agent scope is "user" (from ${path.join(getAgentDir(), "agents")}).`,
 			`To enable project-local agents in ${CONFIG_DIR_NAME}/agents, set agentScope: "both" (or "project").`,
 		].join(" "),
+		promptGuidelines: agentListGuideline,
 		parameters: SubagentParams,
 
 		async execute(_toolCallId, params, signal, onUpdate, ctx) {

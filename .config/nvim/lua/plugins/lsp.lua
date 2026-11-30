@@ -38,7 +38,6 @@ return {
           "cssls",
           "tailwindcss",
           "tofu_ls",
-          "denols",
           "bashls",
           "basedpyright",
           "gopls",
@@ -78,9 +77,6 @@ return {
         filetypes = { "elixir", "eelixir", "heex" },
       }
 
-      -- golang
-      vim.lsp.config["gopls"] = {}
-
       -- global
       vim.lsp.config("*", {
         -- capabilities = capabilities,
@@ -89,11 +85,6 @@ return {
 
       vim.lsp.enable("lua_ls")
       vim.lsp.enable("elixirls")
-      vim.lsp.enable("rust_analyzer")
-      vim.lsp.enable("gopls")
-      vim.lsp.enable("tofu_ls")
-      vim.lsp.enable("helm_ls")
-      vim.lsp.enable("postgres_lsp")
     end,
   },
 }

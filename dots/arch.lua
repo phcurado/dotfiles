@@ -17,11 +17,11 @@ local packages = {
 	"gpu-screen-recorder",
 	"inotify-tools",
 	"jujutsu",
-	"nautilus",
+	"luciole",
 	"neovim-nightly-bin",
 	"networkmanager",
 	"niri",
-	"noctalia-git",
+	"noctalia",
 	"obsidian",
 	"playerctl",
 	"polkit-kde-agent",
@@ -55,6 +55,7 @@ local systemd_services = {
 	"NetworkManager.service",
 }
 
+dots.symlink("~/.face", ".face")
 dots.symlink("~/.config/niri", ".config/niri")
 dots.symlink("~/.config/noctalia", ".config/noctalia")
 dots.symlink("~/.config/wallpapers", ".config/wallpapers")

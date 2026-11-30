@@ -1,7 +1,7 @@
 ---
 name: scout
 description: Codebase reconnaissance that returns focused context for handoff
-tools: read, grep, find, ls, bash
+tools: read, grep, find, ls, bash, codemode
 model: openai/gpt-6-luna:low
 ---
 

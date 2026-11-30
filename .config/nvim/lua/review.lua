@@ -7,6 +7,20 @@ if not original or not proposed or not decision then
   error("Missing Pi review environment")
 end
 
+local data = vim.fn.stdpath("data")
+vim.opt.rtp:prepend(data .. "/site")
+vim.opt.rtp:prepend(data .. "/lazy/catppuccin")
+vim.opt.termguicolors = true
+vim.opt.number = true
+vim.opt.relativenumber = true
+vim.opt.clipboard = "unnamedplus"
+
+local ok_cat, catppuccin = pcall(require, "catppuccin")
+if ok_cat then
+  catppuccin.setup({ transparent_background = true })
+  pcall(vim.cmd.colorscheme, "catppuccin-frappe")
+end
+
 vim.g.disable_autoformat = true
 vim.opt.diffopt = "internal,filler,closeoff,vertical,context:6,linematch:40,algorithm:histogram"
 vim.cmd("highlight DiffAdd guibg=#263f31 guifg=NONE")
@@ -93,12 +107,13 @@ end
 
 vim.api.nvim_create_user_command("Approve", approve, {})
 vim.api.nvim_create_user_command("Cancel", cancel, {})
-vim.cmd("cnoreabbrev w Approve")
-vim.cmd("cnoreabbrev x Approve")
-vim.cmd("cnoreabbrev q Cancel")
+vim.cmd("cnoreabbrev <expr> w getcmdtype() == ':' && getcmdline() ==# 'w' ? 'Approve' : 'w'")
+vim.cmd("cnoreabbrev <expr> x getcmdtype() == ':' && getcmdline() ==# 'x' ? 'Approve' : 'x'")
+vim.cmd("cnoreabbrev <expr> q getcmdtype() == ':' && getcmdline() ==# 'q' ? 'Cancel' : 'q'")
 
 for _, buf in ipairs({ original_buf, proposed_buf }) do
   vim.b[buf].disable_autoformat = true
+  pcall(vim.treesitter.start, buf)
   vim.keymap.set("n", "<Space>a", approve, { buffer = buf, silent = true, nowait = true })
   vim.keymap.set("n", "<Space>q", cancel, { buffer = buf, silent = true, nowait = true })
   vim.keymap.set("n", "ga", approve, { buffer = buf, silent = true, nowait = true })
@@ -141,4 +156,3 @@ end
 
 vim.cmd("diffupdate")
 layout()
-pcall(vim.cmd, "normal! ]czz")

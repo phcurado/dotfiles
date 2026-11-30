@@ -1,1 +1,1 @@
-return { "echasnovski/mini.ai", version = false }
+return { "echasnovski/mini.ai", version = false, opts = {} }

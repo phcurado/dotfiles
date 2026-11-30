@@ -54,7 +54,7 @@ async function reviewInEditor(
     const status = await ctx.ui.custom<number | null>((tui, _theme, _kb, done) => {
       tui.stop();
       try {
-        const result = spawnSync("nvim", ["-d", originalFile, proposedFile, "-S", REVIEW_SCRIPT], {
+        const result = spawnSync("nvim", ["--clean", "-d", originalFile, proposedFile, "-S", REVIEW_SCRIPT], {
           stdio: "inherit",
           env: {
             ...process.env,
@@ -74,7 +74,7 @@ async function reviewInEditor(
         tui.requestRender(true);
       }
       return { render: () => [], invalidate: () => {} };
-    });
+    }, { blocked: { kind: "permission", message: `Review edit: ${displayPath}` } });
     if (spawnError) throw spawnError;
     if (status !== 0) return null;
     const approved = (await readText(decisionFile)).trim() === "approve";

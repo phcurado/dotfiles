@@ -81,9 +81,9 @@ const dangerousPatterns: RegExp[] = [
 /* ── Protected paths ── */
 const protectedPathPatterns: RegExp[] = [
   /(?:^|\/)\.env(?:\.(?!(?:example|sample|template)$)[^/]+)?$/i,
-  /(?:^|\/)(?:\.git|\.ssh|\.gnupg|\.config\/sops|\.aws|\.kube)(?:\/|$)/i,
+  /(?:^|\/)(?:\.git|\.jj|\.ssh|\.gnupg|\.config\/sops|\.aws|\.kube)(?:\/|$)/i,
   /(?:^|\/)(?:keys|age)\.txt$/i,
-  /(?:^|\/)\.pi\/agent\/auth\.json$/i,
+  /(?:^|\/)\.pi\/agent\/(?:auth|mcp-auth)\.json$/i,
   /(?:^|[/_.-])credentials(?:\.(?:json|toml|ya?ml))?$/i,
   /(?:^|\/)id_(?:rsa|ed25519|ecdsa)[^/]*$/i,
 ];

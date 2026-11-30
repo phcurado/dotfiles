@@ -44,4 +44,4 @@ unfocused-split-fill = #44464f
 
 # Shell integration
 shell-integration = detect
-shell-integration-features = cursor,sudo,title,no-cursor
+shell-integration-features = sudo,title,no-cursor
