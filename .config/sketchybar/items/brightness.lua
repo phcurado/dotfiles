@@ -17,7 +17,7 @@ local brightness = sbar.add("item", "brightness", {
 
 -- Scroll the icon to step brightness (uses the F14/F15 brightness key codes)
 brightness:subscribe("mouse.scrolled", function(env)
-  local up = (env.SCROLL_DELTA or 0) > 0
+  local up = (tonumber(env.SCROLL_DELTA) or 0) > 0
   local key = up and 144 or 145
   sbar.exec("osascript -e 'tell application \"System Events\" to key code " .. key .. "'")
 end)

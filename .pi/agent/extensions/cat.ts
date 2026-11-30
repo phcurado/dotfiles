@@ -219,8 +219,10 @@ export default function (pi: ExtensionAPI): void {
     description: "Toggle RunCat working indicator",
     handler: async (_args, ctx) => {
       enabled = !enabled;
-      if (enabled) render(ctx);
-      else {
+      if (enabled) {
+        if (ctx.isIdle()) renderIdle(ctx);
+        else render(ctx);
+      } else {
         stopTimer();
         ctx.ui.setWorkingMessage();
         ctx.ui.setWorkingIndicator();

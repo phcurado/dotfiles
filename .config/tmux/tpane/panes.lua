@@ -1,6 +1,6 @@
 tpane.register_pane("pi", {
 	tag = "agent",
-	command = "mise exec node@25 -- pi",
+	command = "mise exec -- pi",
 	side = "right",
 	size = "35%",
 	full = true,

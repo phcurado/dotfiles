@@ -148,7 +148,7 @@ async function fetchPage(url: string, signal?: AbortSignal): Promise<FetchResult
 
   const res = await fetch(parsed.toString(), {
     headers: {
-      Accept: "text/html,application/xhtml+xml,application/json,text/plain;q=0.9,*/*;q=0.8",
+      Accept: "text/markdown,text/html,application/xhtml+xml,application/json,text/plain;q=0.9,*/*;q=0.8",
       "User-Agent": USER_AGENT,
     },
     redirect: "follow",

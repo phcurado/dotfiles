@@ -13,6 +13,7 @@ let jjLabel = "";
 let ins = 0;
 let del = 0;
 let isJj = false;
+let hasUI = false;
 let repoCwd = "";
 let lastRefresh = 0;
 const REFRESH_DEBOUNCE = 300;
@@ -20,7 +21,11 @@ let requestRender: (() => void) | undefined;
 
 async function out(cmd: string, args: string[]): Promise<string> {
   try {
-    const { stdout } = await exec(cmd, args, { cwd: repoCwd, env: { ...process.env, LC_ALL: "C" } });
+    const { stdout } = await exec(cmd, args, {
+      cwd: repoCwd,
+      timeout: 3000,
+      env: { ...process.env, LC_ALL: "C" },
+    });
     return stdout.trim();
   } catch {
     return "";
@@ -34,12 +39,16 @@ function parseDiff(s: string): [number, number] {
 }
 
 async function refresh(): Promise<void> {
+  if (!hasUI) return;
   if (isJj) {
     const base = ["--ignore-working-copy", "--no-pager"];
     const tmpl = ["-n", "1", "--no-graph", "--color", "never", "-T"];
-    const bm = await out("jj", [...base, "log", "-r", "latest(bookmarks() & ::@)", ...tmpl, "bookmarks"]);
+    const [bm, stat] = await Promise.all([
+      out("jj", [...base, "log", "-r", "latest(bookmarks() & ::@)", ...tmpl, "bookmarks"]),
+      out("jj", [...base, "diff", "-r", "@", "--stat"]),
+    ]);
     jjLabel = bm || (await out("jj", [...base, "log", "-r", "@", ...tmpl, "change_id.shortest(8)"]));
-    [ins, del] = parseDiff(await out("jj", [...base, "diff", "-r", "@", "--stat"]));
+    [ins, del] = parseDiff(stat);
   } else {
     [ins, del] = parseDiff(await out("git", ["diff", "--shortstat", "HEAD"]));
   }
@@ -103,6 +112,8 @@ export default function (pi: ExtensionAPI) {
   });
 
   pi.on("session_start", async (_event, ctx) => {
+    hasUI = ctx.hasUI;
+    if (!hasUI) return;
     repoCwd = ctx.cwd;
     isJj = Boolean(await out("jj", ["--ignore-working-copy", "root"]));
     await refresh();

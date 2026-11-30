@@ -37,9 +37,12 @@ function taskLine(todo: Todo, theme: Theme): string {
 const hidden = { render: () => [], invalidate() {} };
 
 export default function (pi: ExtensionAPI) {
+	if (process.env.PI_SUBAGENT_CHILD === "1") return;
+
 	let todos: Todo[] = [];
 	let nextId = 1;
 	let expanded = true;
+	let touchedThisRun = false;
 
 	const refresh = (ctx: ExtensionContext) => {
 		if (ctx.mode !== "tui") return;
@@ -60,10 +63,23 @@ export default function (pi: ExtensionAPI) {
 		}));
 	};
 
+	const clearTodos = (ctx: ExtensionContext) => {
+		if (todos.length === 0) return;
+		todos = [];
+		nextId = 1;
+		pi.appendEntry("todo-clear", {});
+		refresh(ctx);
+	};
+
 	const reconstruct = (ctx: ExtensionContext) => {
 		todos = [];
 		nextId = 1;
 		for (const entry of ctx.sessionManager.getBranch()) {
+			if (entry.type === "custom" && entry.customType === "todo-clear") {
+				todos = [];
+				nextId = 1;
+				continue;
+			}
 			if (entry.type !== "message") continue;
 			const msg = entry.message;
 			if (msg.role !== "toolResult" || msg.toolName !== "todo") continue;
@@ -77,11 +93,25 @@ export default function (pi: ExtensionAPI) {
 			}));
 			nextId = details.nextId;
 		}
+		if (todos.length > 0 && todos.every((todo) => todo.status === "completed")) {
+			todos = [];
+			nextId = 1;
+		}
 		refresh(ctx);
 	};
 
 	pi.on("session_start", (_event, ctx) => reconstruct(ctx));
 	pi.on("session_tree", (_event, ctx) => reconstruct(ctx));
+	pi.on("before_agent_start", (event) => {
+		if (event.messageType === "user") touchedThisRun = false;
+	});
+	pi.on("agent_settled", (event, ctx) => {
+		if (todos.length === 0) return;
+		const allDone = todos.every((todo) => todo.status === "completed");
+		if (allDone || (!event.aborted && !touchedThisRun)) {
+			clearTodos(ctx);
+		}
+	});
 
 	pi.registerTool({
 		name: "todo",
@@ -89,9 +119,10 @@ export default function (pi: ExtensionAPI) {
 		description: "Manage the persistent task list. Actions: list, add (text, optional status), update (id, status and/or text), clear.",
 		exposure: "model-only",
 		executionMode: "sequential",
-		promptGuidelines: ["Use todo for multi-step work. Set a task to in_progress when starting it and completed when finished. Leave completed tasks visible; clear only when replacing the list for a new task."],
+		promptGuidelines: ["Use todo for multi-step work. Set a task to in_progress when starting it and completed when finished. Call clear if the user cancels or switches to a different task."],
 		parameters: TodoParams,
 		async execute(_toolCallId, params, _signal, _onUpdate, ctx) {
+			touchedThisRun = true;
 			let error: string | undefined;
 			switch (params.action) {
 				case "list":
@@ -139,8 +170,14 @@ export default function (pi: ExtensionAPI) {
 		refresh(ctx);
 	};
 	pi.registerCommand("todos", {
-		description: "Collapse or expand the task panel",
-		handler: async (_args, ctx) => togglePanel(ctx),
+		description: "Collapse or expand the task panel, or clear with /todos clear",
+		handler: async (args, ctx) => {
+			if (args.trim() === "clear") {
+				clearTodos(ctx);
+				return;
+			}
+			togglePanel(ctx);
+		},
 	});
 	pi.registerShortcut("ctrl+shift+t", {
 		description: "Collapse or expand the task panel",

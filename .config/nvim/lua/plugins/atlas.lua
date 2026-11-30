@@ -18,7 +18,7 @@ return {
     },
     pulls = {
       diff = {
-        lsp = { enabled = true },
+        lsp = { enabled = false },
       },
     },
   },

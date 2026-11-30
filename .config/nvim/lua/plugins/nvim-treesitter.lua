@@ -26,6 +26,10 @@ return {
         "toml",
         "yaml",
         "go",
+        "rust",
+        "gleam",
+        "sql",
+        "hcl",
       })
 
       vim.api.nvim_create_autocmd("FileType", {
@@ -35,6 +39,7 @@ return {
           "heex",
           "json",
           "javascript",
+          "javascriptreact",
           "typescript",
           "html",
           "css",
@@ -50,12 +55,16 @@ return {
           "toml",
           "yaml",
           "go",
+          "rust",
+          "gleam",
+          "sql",
+          "hcl",
         },
         callback = function(args)
           if vim.api.nvim_buf_line_count(args.buf) > 50000 then
             return
           end
-          vim.treesitter.start()
+          pcall(vim.treesitter.start, args.buf)
         end,
       })
     end,

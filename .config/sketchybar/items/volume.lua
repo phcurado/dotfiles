@@ -73,7 +73,7 @@ volume_slider:subscribe("volume_change", function(env)
 end)
 
 local function scroll(env)
-	local delta = env.SCROLL_DELTA or 0
+	local delta = tonumber(env.SCROLL_DELTA) or 0
 	sbar.exec(
 		'osascript -e "set volume output volume (output volume of (get volume settings) + ' .. (delta * 5) .. ')"'
 	)

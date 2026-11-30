@@ -16,8 +16,8 @@ local wifi = sbar.add("item", "wifi", {
 })
 
 local function update()
-  sbar.exec("ipconfig getifaddr en0", function(ip)
-    local connected = ip:gsub("%s+", "") ~= ""
+  sbar.exec("route -n get default 2>/dev/null | awk '/interface:/{print $2}'", function(iface)
+    local connected = iface:gsub("%s+", "") ~= ""
     wifi:set({
       icon = {
         string = connected and icons.wifi.connected or icons.wifi.disconnected,

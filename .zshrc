@@ -23,11 +23,13 @@ source ~/.config/zsh/.antidote/antidote.zsh
 antidote load
 
 autoload -Uz compinit
-if [[ -n ${ZDOTDIR:-$HOME}/.zcompdump(#qN.mh+24) ]]; then
+zcompdump=(${ZDOTDIR:-$HOME}/.zcompdump(Nmh+24))
+if (( $#zcompdump )); then
   compinit
 else
   compinit -C
 fi
+unset zcompdump
 
 zstyle ':completion:*' menu select
 

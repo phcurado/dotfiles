@@ -2,6 +2,8 @@ import type { ExtensionAPI } from "@earendil-works/pi-coding-agent";
 import { Type } from "typebox";
 
 export default function (pi: ExtensionAPI) {
+  if (process.env.PI_SUBAGENT_CHILD === "1") return;
+
   async function withBlocked<T>(label: string, fn: () => Promise<T>): Promise<T> {
     pi.events.emit("pi:approval", { active: true, label });
     try {

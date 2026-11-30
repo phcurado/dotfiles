@@ -1,10 +1,13 @@
 local colors = require("colors")
 local settings = require("settings")
 
+sbar.add("event", "spotify_change", "com.spotify.client.PlaybackStateChanged")
+
 local spotify = sbar.add("item", "spotify", {
   position = "center",
   drawing = false,
-  update_freq = 5,
+  updates = "on",
+  update_freq = 30,
   icon = {
     string = "􁁒",
     color = colors.green,
@@ -18,7 +21,7 @@ local spotify = sbar.add("item", "spotify", {
   click_script = "open -a 'Spotify'",
 })
 
-spotify:subscribe({ "routine", "forced" }, function()
+spotify:subscribe({ "spotify_change", "routine", "forced", "system_woke" }, function()
   sbar.exec([[osascript -e 'tell application "System Events" to (name of processes) contains "Spotify"']],
     function(running)
       if not running:match("true") then
