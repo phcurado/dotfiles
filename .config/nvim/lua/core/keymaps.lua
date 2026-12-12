@@ -26,6 +26,8 @@ vim.keymap.set("n", "q:", "<Nop>", opts) -- Disable accidental command-line wind
 -- undotree (built-in 0.12)
 vim.keymap.set("n", "<leader>u", ":Undotree<CR>", opts)
 
+vim.keymap.set("n", "<leader>ar", require("core.pi_review"), { desc = "Open pending Pi edits" })
+
 -- Extra commands
 
 -- vim.keymap.set("n", "<leader>cp", ":let @+=@%<cr>", opts)

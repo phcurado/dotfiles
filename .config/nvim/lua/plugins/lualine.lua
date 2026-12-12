@@ -13,6 +13,14 @@ return {
 			sections = {
 				lualine_c = {
 					{
+						function()
+							if not vim.g.pi_review_pending then return "" end
+							local key = vim.env.REX_BLOCK and "Ctrl-a r" or "Space ar"
+							return "Pi review · " .. key
+						end,
+						color = "DiagnosticInfo",
+					},
+					{
 						"filename",
 						path = 4,
 						symbols = {
