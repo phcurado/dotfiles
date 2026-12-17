@@ -17,27 +17,39 @@ vim.api.nvim_create_autocmd("LspAttach", {
     -- Jump to the definition of the word under your cursor.
     --  This is where a variable was first declared, or where a function is defined, etc.
     --  To jump back, press <C-t>.
-    map("gd", function() Snacks.picker.lsp_definitions() end, "[G]oto [D]efinition")
+    map("gd", function()
+      Snacks.picker.lsp_definitions()
+    end, "[G]oto [D]efinition")
 
     -- Find references for the word under your cursor.
-    map("gr", function() Snacks.picker.lsp_references() end, "[G]oto [R]eferences")
+    map("gr", function()
+      Snacks.picker.lsp_references()
+    end, "[G]oto [R]eferences")
 
     -- Jump to the implementation of the word under your cursor.
     --  Useful when your language has ways of declaring types without an actual implementation.
-    map("gI", function() Snacks.picker.lsp_implementations() end, "[G]oto [I]mplementation")
+    map("gI", function()
+      Snacks.picker.lsp_implementations()
+    end, "[G]oto [I]mplementation")
 
     -- Jump to the type of the word under your cursor.
     --  Useful when you're not sure what type a variable is and you want to see
     --  the definition of its *type*, not where it was *defined*.
-    map("<leader>D", function() Snacks.picker.lsp_type_definitions() end, "Type [D]efinition")
+    map("<leader>D", function()
+      Snacks.picker.lsp_type_definitions()
+    end, "Type [D]efinition")
 
     -- Fuzzy find all the symbols in your current document.
     --  Symbols are things like variables, functions, types, etc.
-    map("<leader>Ds", function() Snacks.picker.lsp_symbols() end, "[D]ocument [S]ymbols")
+    map("<leader>Ds", function()
+      Snacks.picker.lsp_symbols()
+    end, "[D]ocument [S]ymbols")
 
     -- Fuzzy find all the symbols in your current workspace.
     --  Similar to document symbols, except searches over your entire project.
-    map("<leader>ws", function() Snacks.picker.lsp_workspace_symbols() end, "[W]orkspace [S]ymbols")
+    map("<leader>ws", function()
+      Snacks.picker.lsp_workspace_symbols()
+    end, "[W]orkspace [S]ymbols")
 
     -- Rename the variable under your cursor.
     --  Most Language Servers support renaming across files, etc.
@@ -54,5 +66,17 @@ vim.api.nvim_create_autocmd("LspAttach", {
     -- WARN: This is not Goto Definition, this is Goto Declaration.
     --  For example, in C this would take you to the header.
     map("gD", vim.lsp.buf.declaration, "[G]oto [D]eclaration")
+  end,
+})
+
+-- Format on save
+vim.api.nvim_create_autocmd("BufWritePre", {
+  callback = function(args)
+    vim.lsp.buf.format({
+      bufnr = args.buf,
+      filter = function(c)
+        return not vim.tbl_contains({ "lua_ls", "ts_ls", "cssls" }, c.name)
+      end,
+    })
   end,
 })
