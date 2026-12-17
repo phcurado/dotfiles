@@ -43,3 +43,6 @@ vim.opt.undofile = true
 
 -- Setting conceallevel for Obsidian
 vim.opt.conceallevel = 2
+
+-- Diagnostics
+vim.diagnostic.config({ virtual_lines = { current_line = true } })
