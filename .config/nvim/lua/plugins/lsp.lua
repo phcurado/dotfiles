@@ -39,6 +39,7 @@ return {
           "gopls",
           "helm_ls",
           "postgres_lsp",
+          "dbt",
         },
 
         automatic_installation = true,
@@ -80,6 +81,7 @@ return {
           "markdown",
           "mdx",
           "toml",
+          "sql",
           "yaml",
         },
         root_markers = { "dprint.json", ".dprint.json", "dprint.jsonc", ".dprint.jsonc", ".git" },

@@ -18,15 +18,16 @@ vim.keymap.set("n", "[b", ":bprevious<cr>", opts)
 
 -- Nice to have
 vim.keymap.set("n", "<leader>w", ":w<CR>", opts) -- Quick save
-vim.keymap.set("n", "<Esc>", ":noh<CR>", opts) -- Clear search highlight
+vim.keymap.set("n", "<Esc>", function()
+  vim.cmd.nohlsearch()
+  vim.api.nvim_buf_clear_namespace(0, vim.api.nvim_create_namespace("nvim.multicursor"), 0, -1)
+end, { desc = "Clear search highlights and multicursors" })
 vim.keymap.set("n", "q:", "<Nop>", opts) -- Disable accidental command-line window
 
 -- Vim plugins keymaps
 
 -- undotree (built-in 0.12)
 vim.keymap.set("n", "<leader>u", ":Undotree<CR>", opts)
-
-vim.keymap.set("n", "<leader>ar", require("core.pi_review"), { desc = "Open pending Pi edits" })
 
 -- Extra commands
 

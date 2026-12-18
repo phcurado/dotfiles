@@ -1,3 +1,10 @@
+vim.filetype.add({
+  pattern = {
+    [".*/templates/.*%.ya?ml"] = "helm",
+    [".*/templates/.*%.tpl"] = "helm",
+  },
+})
+
 -- prevent commenting next line
 vim.api.nvim_create_autocmd("FileType", {
   pattern = "*",
@@ -75,7 +82,7 @@ vim.api.nvim_create_autocmd("BufWritePre", {
     vim.lsp.buf.format({
       bufnr = args.buf,
       filter = function(c)
-        return not vim.tbl_contains({ "lua_ls", "ts_ls", "cssls" }, c.name)
+        return not vim.tbl_contains({ "lua_ls", "ts_ls", "cssls", "postgres_lsp" }, c.name)
       end,
     })
   end,

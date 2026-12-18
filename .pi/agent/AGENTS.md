@@ -8,6 +8,7 @@
 ## Version control & safety
 
 - If `.jj/` exists, prefer jj over git.
+- Use Conventional Commits for Git commit messages and jj descriptions. Write a concise subject that names the main change in the imperative mood.
 - Work autonomously within the requested scope. Ask only when a consequential decision cannot be resolved from context. Leave command approvals to the guard.
 - Work directly by default. Delegate only when independent, substantial tasks justify the overhead.
 

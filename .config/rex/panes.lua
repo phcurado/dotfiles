@@ -114,42 +114,5 @@ local function toggle(kind)
 	end
 end
 
-local function state_dir()
-	return (os.getenv("XDG_STATE_HOME") or (os.getenv("HOME") .. "/.local/state")) .. "/step-review"
-end
-
-local function is_nvim(block_id)
-	local p = rex.block.call("com.superlogical.terminal", "process", { block_id = block_id })
-	local name = p and p.foreground and p.foreground.name or ""
-	return name == "nvim" or name == "vim"
-end
-
 rex.action{ name = "toggle_pi", title = "Toggle Pi sidebar", run = toggle("pi") }
 rex.action{ name = "toggle_term", title = "Toggle bottom terminal", run = toggle("term") }
-rex.action{
-	name = "review_pi",
-	title = "Open pending Pi review in Neovim",
-	run = function(ctx)
-		local list = blocks()
-		local focused = assert(find(list, "block_id", ctx.block_id), "Focus a pane first")
-		local main = main_block(list, focused)
-		if not is_nvim(main.block_id) then
-			return rex.session.focus_block{ block_id = main.block_id }
-		end
-		rex.session.focus_block{ block_id = main.block_id }
-		rex.session.zoom_block{ block_id = main.block_id, zoom = true }
-		local pi_block = find(list, "label", "pi:" .. main.window_id)
-		if not pi_block and focused.block_id ~= main.block_id then
-			pi_block = focused
-		end
-		local pi_cwd = pi_block and cwd(pi_block.block_id) or ""
-		local dir = state_dir()
-		rex.exec{ "mkdir", "-p", "-m", "700", dir }
-		local safe = main.block_id:gsub("[^%w%-_]", "_")
-		local f = io.open(dir .. "/open." .. safe, "w")
-		if f then
-			f:write(pi_cwd .. "\n")
-			f:close()
-		end
-	end,
-}

@@ -117,7 +117,6 @@ export default function (pi: ExtensionAPI) {
 		name: "todo",
 		label: "Tasks",
 		description: "Manage the persistent task list. Actions: list, add (text, optional status), update (id, status and/or text), clear.",
-		exposure: "model-only",
 		executionMode: "sequential",
 		promptGuidelines: ["Use todo for multi-step work. Set a task to in_progress when starting it and completed when finished. Call clear if the user cancels or switches to a different task."],
 		parameters: TodoParams,

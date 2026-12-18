@@ -11,7 +11,6 @@ rex.action{
 }
 
 rex.bind("ctrl+a>a", "toggle_pi")
-rex.bind("ctrl+a>r", "review_pi")
 rex.bind("ctrl+a>t", "toggle_term")
 rex.bind("ctrl+a>c", "client.tab.new")
 rex.bind("ctrl+a>n", "client.tab.next")
