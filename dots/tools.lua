@@ -35,6 +35,13 @@ dots.command("weather", {
 	apply = "curl -sSL https://raw.githubusercontent.com/phcurado/weather/main/install.sh | sh",
 })
 
+dots.command("tern", {
+	check = dots.platform.family == "darwin"
+		and [[test -x /Applications/Tern.app/Contents/MacOS/tern || test -x "$HOME/Applications/Tern.app/Contents/MacOS/tern"]]
+		or [[test -x "$HOME/.local/share/tern/build/tern"]],
+	apply = [[installer=$(curl -fsSL https://stencil.so/tern.sh) && sh -c "$installer"]],
+})
+
 dots.command("tpane", {
 	check = [[
 		bin="$HOME/.local/bin/tpane"

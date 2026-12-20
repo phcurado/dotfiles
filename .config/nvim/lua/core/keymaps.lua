@@ -12,6 +12,28 @@ vim.keymap.set("n", "<C-u>", "<C-u>zz", opts)
 vim.keymap.set("n", "<leader>sv", ":vs<CR>")
 vim.keymap.set("n", "<leader>sh", ":split<CR>")
 
+-- Move between splits, then into the next terminal pane at the edge.
+for key, direction in pairs({ h = "Left", j = "Down", k = "Up", l = "Right" }) do
+  vim.keymap.set("n", "<C-" .. key .. ">", function()
+    if vim.env.TMUX and not vim.env.REX_BLOCK then
+      return vim.cmd("TmuxNavigate" .. direction)
+    end
+
+    local win = vim.api.nvim_get_current_win()
+    vim.cmd("wincmd " .. key)
+    if win ~= vim.api.nvim_get_current_win() then
+      return
+    end
+
+    if vim.env.REX_BLOCK then
+      local rex = vim.env.REX_BIN_DIR and (vim.env.REX_BIN_DIR .. "/rex") or "rex"
+      vim.system({ rex, "focus", direction:lower() })
+    elseif vim.env.TERN_PANE then
+      require("core.tern")(direction:lower())
+    end
+  end, opts)
+end
+
 -- Buffer changes
 vim.keymap.set("n", "]b", ":bnext<cr>", opts)
 vim.keymap.set("n", "[b", ":bprevious<cr>", opts)

@@ -26,10 +26,20 @@ dots.symlink("~/.config", ".config", {
 		"rex/**",
 		"sketchybar/**",
 		"sops/**",
+		"tern/**",
 		"wallpapers/**",
 		"zsh/.antidote/**",
 	},
 })
+
+-- Tern stores sessions beside its settings, so link only the managed files.
+for _, file in ipairs({ "settings.json", "themes/catppuccin-frappe.json", "plugins/panes" }) do
+	local path = ".config/tern/" .. file
+	dots.symlink("~/" .. path, path)
+	if dots.platform.family == "darwin" then
+		dots.symlink("~/Library/Application Support/Tern/" .. file, path)
+	end
+end
 
 dots.symlink("~/.config/zsh/.antidote/antidote.zsh", ".config/zsh/.antidote/antidote.zsh")
 dots.symlink("~/.zshrc", ".zshrc")

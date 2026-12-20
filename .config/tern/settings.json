@@ -1,0 +1,24 @@
+{
+  "theme": "System",
+  "theme_dark": "catppuccin-frappe",
+  "font_size": 12,
+  "font_family": "0xProto Nerd Font",
+  "padding_x": 8,
+  "padding_y": 8,
+  "opacity": 95,
+  "blur": 20,
+  "keybinds": {
+    "ctrl+a>[": "find",
+    "ctrl+a>a": "plugin.panes.toggle_pi",
+    "ctrl+a>c": "new_tab",
+    "ctrl+a>n": "next_tab",
+    "ctrl+a>p": "previous_tab",
+    "ctrl+a>s": "switch_session",
+    "ctrl+a>t": "plugin.panes.toggle_term",
+    "ctrl+g": "zoom",
+    "ctrl+h": "plugin.panes.left",
+    "ctrl+j": "plugin.panes.down",
+    "ctrl+k": "plugin.panes.up",
+    "ctrl+l": "plugin.panes.right"
+  }
+}
